@@ -146,7 +146,7 @@ export default function Settings() {
   async function handleChangeUsername() {
     if (!user || !newUsername.trim()) return;
     try {
-      await authService.changeUsername(user.username, user.email, newUsername.trim());
+      await authService.changeUsername(user.username, newUsername.trim());
       setUser({ ...user, username: newUsername.trim() });
       setUsernameMsg({ text: 'Username updated.', ok: true });
       setNewUsername('');

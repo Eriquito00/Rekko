@@ -52,8 +52,8 @@ export const authService = {
     return api.post(`/user/${username}/change-email`, { newEmail });
   },
 
-  async changeUsername(username: string, email: string, newUsername: string) {
-    return api.patch(`/user/${username}/change-username`, { email, username: newUsername });
+  async changeUsername(username: string, newUsername: string) {
+    return api.patch(`/user/${username}/change-username`, { username: newUsername });
   },
 
   async updateProfile(username: string, data: { biography?: string }) {

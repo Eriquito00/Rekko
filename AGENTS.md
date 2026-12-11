@@ -139,18 +139,17 @@ This protocol applies when ending a Beads implementation workflow. It is subordi
 
 ## Build & Test
 
-_Add your build and test commands here_
-
-```bash
-# Example:
-# npm install
-# npm test
-```
+- Install dependencies with `npm ci`; use `npm run dev` or `npm run build`.
+- There is no `npm test` script. Run a focused test directly, e.g. `node --test tests/environment.test.mjs`. Browser tests in `tests/` require separate browser/tooling setup.
 
 ## Architecture Overview
 
-_Add a brief overview of your project architecture_
+- Frontend entrypoint: `src/main.tsx`; routes: `src/router/index.tsx`. The `@` alias maps to `src`.
+- `vite.config.ts` requires the `_DEV` or `_PROD` variants of `VITE_API_BASE_URL`, `VITE_DISCORD_CLIENT_ID` and `VITE_DISCORD_REDIRECT_URI` according to the selected environment.
 
 ## Conventions & Patterns
 
-_Add your project-specific conventions here_
+- This is a separate Git repository from `../Rekko-API`; check status and remotes in the relevant repository. Do not commit, push, deploy or sync Beads without explicit authorization.
+- From the parent `RekkoLists/` directory, start the shared local stack with `docker compose -f docker/docker-compose.local.yml up -d --build`. Frontend: `http://localhost:5173`; API health: `http://localhost:5000/health`.
+- Compose mounts local source; preserve its database, Redis and media volumes. Local workers may send real email and contact external services.
+- Never print or commit `.env` contents or other secrets. Use the root `../AGENTS.md` for shared stack, data and migration precautions when available.
